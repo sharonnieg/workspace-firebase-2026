@@ -54,9 +54,9 @@
                           <option value="4"></option>
                           <option value="5"></option>
                         </datalist>
-                        <p> Current rating: 5 stars</p>
+                        <p id="latteRating"> Current rating: 5 stars</p>
                         <p> 
-                        <img src="img/star_rating_01_raised_5_stars.png" width="100" height="20" alt="Current rating: 5 stars" id="current-rating">
+                        <img src="img/star_rating_01_raised_5_stars.png" width="100" height="20" alt="Current rating: 5 stars" id="latteimagerating">
                        </p>
                         <button>Add to Order and submit review</button>
                     </div>
@@ -111,7 +111,7 @@
       import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js';
       // Add Firebase products that you want to use
       import { getAuth } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
-      import { getFirestore } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
+      import { getFirestore, collection, query, orderBy, getDocs, limit, onSnapshot } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
 
       /* Change the configuration */
       const firebaseConfig = {
@@ -125,6 +125,42 @@
       // Initialize Firebase
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
+      const ratingCollection = collection(db, 'Foodrating');
+
+      // Get top rated item from Firestore
+      async function getTopItems() {
+        const q = query(ratingCollection, orderBy('average', 'decs'), limit(3));
+        const snapshot = await getDocs(q);
+        snapshot.forEach((doc) => {
+          // console.log(doc.id, '=>', doc.data());
+          const data = doc.data();
+          console.log('Item: ${doc.id}, Average Rating: ${data.average}');
+        });
+      }
+
+      getTopItems();
+
+      // Update current rating for Latte
+      const imgE = document.getElementById('latteimagerating');
+      const ratingE = document.getElementById('latteRating');
+
+      // getDocs is static snapshot; dynamic snapshot: onSnapshot (real time updates)
+      onSnapshot(ratingCollection, (snapshot) => {
+        // database request is done, now update UI
+        snapshot.forEach((doc) => {
+          // console.log(doc.id, '=>', doc.data());
+          if(doc.id === 'latteRating') {
+            const data = doc.data();
+            console.log(data);
+            const aver = data.average;
+            console.log('Item: ${doc.id}, Average Rating: ${aver}');
+            ratingE.textContent = "Current rating: ${aver} stars";
+            if (aver > 4.5) {
+              imgE.setAttribute('src', "img/star_rating_01_raised_5_stars.png");
+            }
+          }
+        });
+      });
 
 
 
