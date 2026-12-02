@@ -2,17 +2,17 @@
 
 // 1. Load sdk library
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js';
-import { getAuth } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js';
 
 // 2. Configure firebase (change to own db later)
-const firebaseconfig = {
-        apiKey: "AIzaSyCrm-yZTtIr0H7cEkc1Lb5dN5UKIGg4vpU",
-        authDomain: "test2026-e771f.firebaseapp.com",
-        projectId: "test2026-e771f",
-        storageBucket: "test2026-e771f.firebasestorage.app",
-        messagingSenderId: "503003148107",
-        appId: "1:503003148107:web:ae9ede7100e9c3aa7082ce",
-      };
+const firebaseConfig = {
+  apiKey: "AIzaSyAY_l84IukqOolEI9kJ4NDURD1aPm028xw",
+  authDomain: "ezrecipes-bf082.firebaseapp.com",
+  projectId: "ezrecipes-bf082",
+  storageBucket: "ezrecipes-bf082.firebasestorage.app",
+  messagingSenderId: "886982006052",
+  appId: "1:886982006052:web:17f815825cbf8a6ecbcfb1"
+};
 
 // 3. Initialize Firebase
 const app = initializeApp(firebaseConfig);
